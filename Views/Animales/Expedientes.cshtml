@@ -1,0 +1,401 @@
+﻿@model AnimalRegistroViewModel
+
+@{
+    string rol = ViewBag.UserRole;
+    int paso = ViewBag.PasoActual;
+    int progreso = (paso == 1) ? 33 : (paso == 2) ? 66 : 100;
+}
+
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 mb-4 overflow-hidden">
+        <div class="card-body bg-dark text-white p-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="display-6 mb-0">@Model.Nombre</h2>
+                    <span class="badge bg-warning text-dark">Expediente: @Model.NumeroExpediente</span>
+                    <span class="ms-3 text-light opacity-75"><i class="fas fa-calendar-alt"></i> Ingreso: @Model.FechaIngreso</span>
+                </div>
+                <div class="text-end">
+            
+                        <a class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modalUpdate" ><i class="fa-regular fa-pen-to-square"></i> Modificar</a>
+                        <a href="/Tratamientos/Index" class="btn btn-light"><i class="fas fa-arrow-left"></i> Volver</a>
+         
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white"><h5 class="mb-0">Información de Origen</h5></div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between"><span>Especie:</span> <strong>@Model.Especie</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Raza:</span> <strong>@Model.Raza</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Sexo:</span> <strong>@Model.Sexo</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Color:</span> <strong>@Model.Color</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>Edad al ingreso:</span> <strong>@Model.Edad años</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-info">
+                <div class="card-header bg-info text-white"><h5 class="mb-0 small">Rescatista / Depositario</h5></div>
+                <div class="card-body">
+                    <p class="mb-1 fw-bold">@Model.NombreRescatista</p>
+                    <p class="mb-1 small"><i class="fas fa-phone"></i> @Model.TelefonoRescatista</p>
+                    <p class="mb-0 small"><i class="fas fa-envelope"></i> @Model.CorreoRescatista</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white"><h5 class="mb-0">Historial Clínico de Ingreso</h5></div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Razón de Ingreso</label>
+                            <p>@Model.MotivoIngreso</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="text-muted small">Temperamento</label>
+                            <p><span class="badge bg-secondary">@Model.Temperamento</span></p>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="text-muted small">Necesidades Médicas Inmediatas</label>
+                            <p class="text-danger border-start border-danger border-3 ps-2">@Model.NecesidadesMedicas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+				<div class="card shadow-sm">
+					<div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+						<h5 class="mb-0">Tratamientos Aplicados</h5>
+                        
+                        <button class="btn btn-sm btn-light" data-bs-toggle="modal" data-bs-target="#modalTratamiento">
+							<i class="fas fa-plus"></i> Agregar Tratamiento
+						</button>
+					</div>
+					<div class="card-body p-0">
+						<table class="table table-hover mb-0">
+							<thead class="table-light text-uppercase small">
+								<tr>
+									<th>Fecha</th>
+									<th>Tipo / Medicamento</th>
+									<th>Dosis</th>
+									<th>Usuario</th>
+								</tr>
+							</thead>
+							<tbody>
+								@if (Model.Tratamiento.Any())
+								{
+									foreach (var t in Model.Tratamiento)
+									{
+										<tr>
+											<td>@t.FechaAplicacion.ToShortDateString()</td>
+											<td><strong>[@t.Tipo]</strong> @t.Medicamento</td>
+											<td>@t.Dosis</td>
+											<td><small class="text-muted">@t.UsuarioAplico</small></td>
+										</tr>
+									}
+								}
+								else
+								{
+									<tr><td colspan="4" class="text-center p-4">No hay tratamientos registrados aún.</td></tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+
+		</div>
+
+    </div>
+</div>
+
+<div class="modal fade" id="modalTratamiento" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Registrar Tratamiento</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formNuevoTratamiento">
+                <input type="hidden" name="NumeroExpediente" value="@Model.NumeroExpediente" />
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Fecha de Aplicación *</label>
+                            <input type="date" name="FechaAplicacion" class="form-control" required max="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Tipo de Tratamiento *</label>
+                            <select name="Tipo" class="form-select" onchange="cargarMedicamentos()" required>
+                                <option value="0">Seleccione el tipo de tratamiento</option>
+                                <option value="Medicamento">Medicamento</option>
+                                <option value="Cirugía">Cirugía</option>
+                                <option value="Vacuna">Vacuna</option>
+                                <option value="Curación">Curación</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label>Medicamento / Tratamiento *</label>
+                        <select name="Medicamento" class="form-select" required id="cboMedicamentos">
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Dosis Aplicada *</label>
+                        <input type="text" name="Dosis" class="form-control" required placeholder="Ej: 5ml o 1 Tableta" />
+                    </div>
+                    <div class="mb-3">
+                        <label>Observaciones</label>
+                        <textarea name="Observaciones" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Guardar Tratamiento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalUpdate" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Modificar Datos</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+              
+			<form id="formModificarRegistro" novalidate>
+				<input type="hidden" name="NumeroExpediente" value="@Model.NumeroExpediente" />
+				<div class="modal-body">
+                <div class="container mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4>Registro de Animal</h4>
+                    </div>
+
+                
+                      <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                                <h5 class="text-primary border-bottom pb-2"><i class="fas fa-info-circle"></i> Datos del Animal</h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nombre</label>
+                                        <input type="text" asp-for="Nombre" class="form-control" placeholder="Ej: Firulais" />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Especie *</label>
+                                        <select asp-for="Especie" class="form-control">
+                                            <option value="">-- Seleccionar --</option>
+                                            <option value="Perro">Perro</option>
+                                            <option value="Gato">Gato</option>
+                                            <option value="Roedor">Roedor</option>
+                                            <option value="Conejo">Conejo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Raza</label>
+                                        <input type="text" asp-for="Raza" class="form-control" />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Edad aproximada (años) *</label>
+                                        <input type="number" asp-for="Edad" class="form-control" min="0" required />
+                                        <div class="invalid-feedback">Indique una edad válida.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Sexo</label>
+                                        <select asp-for="Sexo" class="form-control">
+                                            <option value="">-- Seleccionar --</option>
+                                            <option value="Macho">Macho</option>
+                                            <option value="Hembra">Hembra</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Color</label>
+                                        <input type="text" asp-for="Color" class="form-control" />
+                                    </div>
+                                </div>       
+                            </div>
+                 
+
+                
+                            <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                                <h5 class="text-success border-bottom pb-2"><i class="fas fa-heartbeat"></i> Razón del Ingreso y Salud</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Motivo de Ingreso *</label>
+                                    <textarea asp-for="MotivoIngreso" class="form-control" rows="2" required></textarea>
+                                    <div class="invalid-feedback">Especifique el motivo de ingreso.</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Temperamento *</label>
+                                        <select asp-for="Temperamento" class="form-control" required>
+                                            <option value="">-- Seleccionar --</option>
+                                            <option value="dócil">Dócil</option>
+                                            <option value="agresivo">Agresivo</option>
+                                            <option value="miedoso">Miedoso</option>
+                                        </select>
+                                        <div class="invalid-feedback">Seleccione el temperamento.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Necesidades Médicas Inmediatas *</label>
+                                        <input type="text" asp-for="NecesidadesMedicas" class="form-control" required />
+                                        <div class="invalid-feedback">Indique si requiere atención inmediata.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Historial de Vacunación (Opcional)</label>
+                                    <textarea asp-for="HistorialVacunas" class="form-control" rows="2"></textarea>
+                                </div>
+              
+                            </div>
+             
+
+                            <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                                <h5 class="text-info border-bottom pb-2"><i class="fas fa-address-book"></i> Contacto y Finalización</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre Completo del Rescatista *</label>
+                                    <input type="text" asp-for="NombreRescatista" class="form-control" required />
+                                    <div class="invalid-feedback">El nombre es obligatorio.</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Teléfono de Contacto *</label>
+                                        <input type="tel" asp-for="TelefonoRescatista" class="form-control" required />
+                                        <div class="invalid-feedback">El teléfono es obligatorio.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Correo Electrónico</label>
+                                        <input type="email" asp-for="CorreoRescatista" class="form-control" />
+                                    </div>
+                                </div>
+                    
+                        </div>
+                 
+                </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success">Modificar registro</button>
+                </div>
+			</form>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+          
+            cargarMedicamentos();
+
+                $('#formNuevoTratamiento').on('submit', function (e) {
+
+            e.preventDefault();
+
+            var formData = $(this).serialize();
+
+            console.log(formData);
+            // 3. Petición AJAX
+            $.ajax({
+                url: '/Animales/GuardarTratamiento', 
+                type: 'POST',
+                data: formData, 
+                success: function (res) {
+           
+                    if (res.success) {
+                        alert("Tratamiento registrado con éxito");
+
+                        location.reload();
+                    } else {
+                        alert("Error: " + res.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Detalles del error:", xhr.responseText);
+                    alert("Ocurrió un error en el servidor al procesar la solicitud.");
+                }
+            });
+        });
+
+             $('#formModificarRegistro').on('submit', function (e) {
+
+            e.preventDefault();
+
+            var formData = $(this).serialize();
+
+            console.log(formData);
+            // 3. Petición AJAX
+            $.ajax({
+                url: '/Animales/ModificarRegistro',
+                type: 'POST',
+                data: formData, 
+                success: function (res) {
+               
+                    if (res.success) {
+                        alert("Tratamiento registrado con éxito");
+
+                        location.reload();
+                    } else {
+                        alert("Error: " + res.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Detalles del error:", xhr.responseText);
+                    alert("Ocurrió un error en el servidor al procesar la solicitud.");
+                }
+            });
+        });
+
+       
+        });
+
+
+
+
+        function cargarMedicamentos() {
+
+                    if ($('#modalTratamiento').hasClass('show')) {
+        let select = $('#cboMedicamentos');
+
+           
+
+                 $.ajax({
+                     url: '/Animales/GetMedicamentosFromXml',
+                     type: 'GET',
+                     success: function (data) {
+                         select.empty();
+                         select.append('<option value="">Seleccione un medicamento...</option>');
+
+                         $.each(data, function (i, item) {
+                      
+                             select.append(`<option value="${item.nombre}">${item.nombre}</option>`);
+                         });
+                     },
+                     error: function (xhr, status, error) {
+                         console.error("Error al cargar medicamentos:", error);
+                         select.empty().append('<option value="">Error al cargar datos</option>');
+                     }
+                 });
+        }
+         
+        }
+    </script>
+}

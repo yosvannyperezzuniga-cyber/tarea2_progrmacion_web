@@ -1,0 +1,217 @@
+﻿@model AnimalRegistroViewModel
+@{
+    int paso = ViewBag.PasoActual;
+    int progreso = (paso == 1) ? 33 : (paso == 2) ? 66 : 100;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4>Registro de Animal</h4>
+        <span class="badge bg-secondary">Paso @paso de 3</span>
+    </div>
+
+    <div class="progress mb-4" style="height: 25px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated @(paso == 3 ? "bg-success" : "")"
+             role="progressbar" style="width: @progreso%;">
+            @progreso%
+        </div>
+    </div>
+
+    <form id="formRegistro" novalidate>
+        <div class="@(paso == 1 ? "" : "d-none")">
+            <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                <h5 class="text-primary border-bottom pb-2"><i class="fas fa-info-circle"></i> Datos del Animal</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" asp-for="Nombre" class="form-control" placeholder="Ej: Firulais" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Especie *</label>
+                        <select asp-for="Especie" class="form-control">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Roedor">Roedor</option>
+                            <option value="Conejo">Conejo</option>
+                        </select>
+                     </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Raza</label>
+                        <input type="text" asp-for="Raza" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Edad aproximada (años) *</label>
+                        <input type="number" asp-for="Edad" class="form-control" min="0" required />
+                        <div class="invalid-feedback">Indique una edad válida.</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Sexo</label>
+                        <select asp-for="Sexo" class="form-control">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Color</label>
+                        <input type="text" asp-for="Color" class="form-control" />
+                    </div>
+                </div>
+                <div class="text-end mt-3">
+                    <button type="button" onclick="navegar(2)" class="btn btn-primary px-4">
+                        Siguiente <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="@(paso == 2 ? "" : "d-none")">
+            <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                <h5 class="text-success border-bottom pb-2"><i class="fas fa-heartbeat"></i> Razón del Ingreso y Salud</h5>
+                <div class="mb-3">
+                    <label class="form-label">Motivo de Ingreso *</label>
+                    <textarea asp-for="MotivoIngreso" class="form-control" rows="2" required></textarea>
+                    <div class="invalid-feedback">Especifique el motivo de ingreso.</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Temperamento *</label>
+                        <select asp-for="Temperamento" class="form-control" required>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="dócil">Dócil</option>
+                            <option value="agresivo">Agresivo</option>
+                            <option value="miedoso">Miedoso</option>
+                        </select>
+                        <div class="invalid-feedback">Seleccione el temperamento.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Necesidades Médicas Inmediatas *</label>
+                        <input type="text" asp-for="NecesidadesMedicas" class="form-control" required />
+                        <div class="invalid-feedback">Indique si requiere atención inmediata.</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Historial de Vacunación (Opcional)</label>
+                    <textarea asp-for="HistorialVacunas" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" onclick="navegar(1)" class="btn btn-secondary px-4">
+                        <i class="fas fa-arrow-left me-1"></i> Atrás
+                    </button>
+                    <button type="button" onclick="navegar(3)" class="btn btn-primary px-4">
+                        Siguiente <i class="fas fa-arrow-right ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="@(paso == 3 ? "" : "d-none")">
+            <div class="card border-0 shadow-sm p-3 mb-4 bg-light">
+                <h5 class="text-info border-bottom pb-2"><i class="fas fa-address-book"></i> Contacto y Finalización</h5>
+                <div class="mb-3">
+                    <label class="form-label">Nombre Completo del Rescatista *</label>
+                    <input type="text" asp-for="NombreRescatista" class="form-control" required />
+                    <div class="invalid-feedback">El nombre es obligatorio.</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Teléfono de Contacto *</label>
+                        <input type="tel" asp-for="TelefonoRescatista" class="form-control" required />
+                        <div class="invalid-feedback">El teléfono es obligatorio.</div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Correo Electrónico</label>
+                        <input type="email" asp-for="CorreoRescatista" class="form-control" />
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between mt-3">
+                    <button type="button" onclick="navegar(2)" class="btn btn-secondary px-4">
+                        <i class="fas fa-arrow-left me-1"></i> Atrás
+                    </button>
+                    <button type="button" id="btnFinalizar" class="btn btn-success px-4 shadow">
+                        <i class="fas fa-check-circle me-1"></i> Finalizar Registro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function navegar(pasoSiguiente) {
+            var $form = $('#formRegistro');
+            var pasoActual = @paso;
+            var esValido = true;
+
+          
+            if (pasoSiguiente > pasoActual) {
+            
+                $form.find('input[required]:visible, textarea[required]:visible, select[required]:visible').each(function() {
+                    if (!$(this).val() || $(this).val().trim() === "") {
+                        $(this).addClass('is-invalid');
+                        esValido = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+
+                if (!esValido) {
+                    alert("Por favor, complete los campos obligatorios antes de continuar.");
+                    return;
+                }
+            }
+
+       
+            var formData = $form.serialize();
+            $.ajax({
+                url: '/Animales/GuardarPaso?pasoSiguiente=' + pasoSiguiente,
+                type: 'POST',
+                data: formData,
+                success: function (res) {
+                    if (res.success) {
+                        window.location.href = res.redirectUrl;
+                    }
+                },
+                error: function () {
+                    alert("Error al guardar el progreso.");
+                }
+            });
+        }
+
+        $(document).ready(function() {
+     
+            $(document).on('input change', '.is-invalid', function() {
+                $(this).removeClass('is-invalid');
+            });
+
+            $('#btnFinalizar').click(function() {
+                var esValido = true;
+                $('#formRegistro').find('input[required]:visible, textarea[required]:visible, select[required]:visible').each(function() {
+                    if (!$(this).val() || $(this).val().trim() === "") {
+                        $(this).addClass('is-invalid');
+                        esValido = false;
+                    }
+                });
+
+                if (esValido) {
+                    var formData = $('#formRegistro').serialize();
+                    $.post('/Animales/FinalizarRegistro', formData, function(res) {
+                        if(res.success) {
+                            console.log(res.nExpediente)
+                            alert("¡Registro exitoso! Expediente: " + res.nExpediente);
+                            window.location.href = '/Animales/Expedientes?id=' +  res.nExpediente;
+                        }
+                    });
+                } else {
+                    alert("Debe completar los datos obligatorios para finalizar.");
+                }
+            });
+        });
+    </script>
+}

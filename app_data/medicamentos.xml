@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<CatalogoMedicamentos>
+	<Medicamento>
+		<Id>1</Id>
+		<Nombre>Amoxicilina (Antibiótico)</Nombre>
+		<Descripcion>Tratamiento para infecciones bacterianas.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>2</Id>
+		<Nombre>Fiprostar (Desparasitante Externo)</Nombre>
+		<Descripcion>Control de pulgas y garrapatas.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>3</Id>
+		<Nombre>Meloxicam (Antiinflamatorio)</Nombre>
+		<Descripcion>Control del dolor y la inflamación.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>4</Id>
+		<Nombre>Doxiciclina</Nombre>
+		<Descripcion>Antibiótico de amplio espectro.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>5</Id>
+		<Nombre>Suero Fisiológico (Limpieza)</Nombre>
+		<Descripcion>Para curación de heridas y limpieza ocular.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>6</Id>
+		<Nombre>Vacuna Quíntuple</Nombre>
+		<Descripcion>Prevención de Moquillo, Parvovirus y otras.</Descripcion>
+	</Medicamento>
+	<Medicamento>
+		<Id>7</Id>
+		<Nombre>Fenobarbital</Nombre>
+		<Descripcion>Control de convulsiones.</Descripcion>
+	</Medicamento>
+</CatalogoMedicamentos>

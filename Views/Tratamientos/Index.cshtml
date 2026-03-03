@@ -1,0 +1,52 @@
+﻿@model List<Tarea2_CentroCuidoAdopciónAnimal.Models.AnimalRegistroViewModel>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2> <i class="fa-solid fa-paw"></i> Animales Registrados en Sesión</h2>
+        <a href="@Url.Action("Dashboard", "Home")" class="btn btn-success">
+            <i class="fa-solid fa-house"></i> Menu principal
+        </a>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i> No hay animales registrados en la sesión actual.
+        </div>
+    }
+    else
+    {
+     
+            <div class="table-responsive shadow">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Expediente</th>
+                            <th>Nombre</th>
+                            <th>Especie</th>
+                            <th>Ingreso</th>
+                            <th>Rescatista</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var animal in Model)
+                        {
+                            <tr>
+                            <td><span class="badge bg-secondary">@animal.NumeroExpediente</span></td>
+                                <td>@(animal.Nombre ?? "N/A")</td>
+                                <td>@animal.Especie</td>
+                                <td>@animal.FechaIngreso</td>
+                                <td>@animal.NombreRescatista</td>
+                                <td>
+                                <a href="/Animales/Expedientes?id=@animal.NumeroExpediente"
+                                       class="btn btn-primary btn-sm">Ver Ficha Completa</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+      
+    }
+</div>
